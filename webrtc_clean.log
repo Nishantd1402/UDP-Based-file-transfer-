@@ -1,0 +1,9 @@
+File: 50000 bytes, hash: da8ec41c130c0dcd...
+Signaling server on :19499
+[RECV] connected, starting receive_file
+[SEND] connected, starting send_file
+[RECV] DONE 0.000s 0.00 MB/s
+[SEND] DONE 0.016s 2.98 MB/s
+Both tasks completed!
+FILE INTEGRITY: PASS
+DONE

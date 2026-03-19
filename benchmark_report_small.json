@@ -1,0 +1,59 @@
+{
+  "timestamp": "2026-03-19T19:56:54",
+  "results": {
+    "udp": {
+      "transport_mode": "udp",
+      "file_size_bytes": 12487680,
+      "transfer_duration_s": 1.375,
+      "throughput_mbps": 69.29,
+      "throughput_mb_s": 8.66,
+      "avg_rtt_ms": 15.93,
+      "min_rtt_ms": 0.0,
+      "max_rtt_ms": 63.0,
+      "packets_sent": 8957,
+      "packets_received": 0,
+      "packets_lost": 0,
+      "packet_loss_rate": 0.0,
+      "retransmissions": 0,
+      "avg_cpu_percent": 0.0,
+      "avg_memory_mb": 0.0,
+      "peak_memory_mb": 0.0
+    },
+    "tcp": {
+      "transport_mode": "tcp",
+      "file_size_bytes": 12487680,
+      "transfer_duration_s": 0.031,
+      "throughput_mbps": 3073.34,
+      "throughput_mb_s": 384.17,
+      "avg_rtt_ms": 0.0,
+      "min_rtt_ms": 0.0,
+      "max_rtt_ms": 0.0,
+      "packets_sent": 191,
+      "packets_received": 0,
+      "packets_lost": 0,
+      "packet_loss_rate": 0.0,
+      "retransmissions": 0,
+      "avg_cpu_percent": 0.0,
+      "avg_memory_mb": 0.0,
+      "peak_memory_mb": 0.0
+    },
+    "webrtc": {
+      "transport_mode": "webrtc",
+      "file_size_bytes": 12487680,
+      "transfer_duration_s": 1.703,
+      "throughput_mbps": 55.94,
+      "throughput_mb_s": 6.99,
+      "avg_rtt_ms": 0.0,
+      "min_rtt_ms": 0.0,
+      "max_rtt_ms": 0.0,
+      "packets_sent": 191,
+      "packets_received": 0,
+      "packets_lost": 0,
+      "packet_loss_rate": 0.0,
+      "retransmissions": 0,
+      "avg_cpu_percent": 0.0,
+      "avg_memory_mb": 0.0,
+      "peak_memory_mb": 0.0
+    }
+  }
+}
