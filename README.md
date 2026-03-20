@@ -130,26 +130,27 @@ P2P file transfer using raw UDP with QUIC-like reliability, TCP fallback, and We
 
 ## Usage
 
-### LAN (same WiFi)
+### Direct LAN (default - no signaling needed)
 ```bash
 # Terminal 1 (receiver)
 python main.py receive --transport=udp --port=9000
 
-# Terminal 2 (sender - get receiver IP via ipconfig)
-python main.py send test.pdf --transport=udp --peer 192.168.1.100:9000
+# Terminal 2 (sender)
+python main.py send test.pdf --transport=udp --peer 127.0.0.1:9000
 ```
 
-### Cross-Network
+### Cross-Network NAT Traversal (requires signaling server)
 ```bash
-# On public server
-python main.py signaling --host 0.0.0.0 --port 8765
+# Terminal 1: Signaling server (public VPS)
+python main.py signaling --port=8765
 
-# Device 1 (receiver)
-python main.py receive --transport=udp --port=9000 --signaling-url ws://server_ip:8765 --room myroom
+# Terminal 2 (receiver)
+python main.py receive --transport=udp --port=9000 --signaling-url ws://your-server-ip:8765 --room=myroom
 
-# Device 2 (sender)
-python main.py send test.pdf --transport=udp --peer 0.0.0.0:9000 --signaling-url ws://server_ip:8765 --room myroom
+# Terminal 3 (sender)
+python main.py send test.pdf --transport=udp --peer 0.0.0.0:9000 --signaling-url ws://your-server-ip:8765 --room=myroom
 ```
+*Note: Direct mode (--signaling-url omitted/default empty) for LAN/same network. Signaling for NAT hole-punching.*
 
 ## Signaling Flow
 1. Both peers connect WS to signaling/?room=myroom

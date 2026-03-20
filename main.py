@@ -23,7 +23,7 @@ def create_transport(mode: str, debug: bool = False, signaling_url: str = "", ro
         return TCPTransport(debug=debug)
     elif mode == "webrtc":
         from core.webrtc_transport import WebRTCTransport
-        return WebRTCTransport(signaling_url=signaling_url, debug=debug)
+        return WebRTCTransport(signaling_url=signaling_url or "ws://localhost:8765", debug=debug)
     else:
         raise ValueError(f"Unknown transport mode: {mode}")
 
@@ -206,12 +206,12 @@ Examples:
     )
     send_parser.add_argument("--debug", "-d", action="store_true", help="Enable debug logging")
     send_parser.add_argument(
-        "--signaling-url", default="ws://localhost:8765",
-        help="Signaling server URL (for WebRTC/UDP mode)",
+        "--signaling-url", default="",
+        help="Optional signaling server URL for UDP NAT traversal (direct LAN if omitted)",
     )
     send_parser.add_argument(
-        "--room", default="default",
-        help="Signaling room for peer matching (UDP/WebRTC)",
+        "--room", default="",
+        help="Signaling room name (used if --signaling-url provided)",
     )
 
     # ─── Receive ────────────────────────────────────────────────
@@ -229,12 +229,12 @@ Examples:
     )
     recv_parser.add_argument("--debug", "-d", action="store_true", help="Enable debug logging")
     recv_parser.add_argument(
-        "--signaling-url", default="ws://localhost:8765",
-        help="Signaling server URL (for WebRTC/UDP mode)",
+        "--signaling-url", default="",
+        help="Optional signaling server URL for UDP NAT traversal (direct LAN if omitted)",
     )
     recv_parser.add_argument(
-        "--room", default="default",
-        help="Signaling room for peer matching (UDP/WebRTC)",
+        "--room", default="",
+        help="Signaling room name (used if --signaling-url provided)",
     )
 
     # ─── Benchmark ──────────────────────────────────────────────

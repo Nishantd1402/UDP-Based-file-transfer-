@@ -99,7 +99,7 @@ class ComparisonRunner:
         signaling_server = SignalingServer(host="127.0.0.1", port=signaling_port)
         runner = await signaling_server.start()
 
-        signaling_url = f"http://127.0.0.1:{signaling_port}"
+        signaling_url = f"ws://127.0.0.1:{signaling_port}"
 
         try:
             sender = WebRTCTransport(signaling_url=signaling_url)

@@ -45,12 +45,12 @@ class WebRTCTransport(TransportInterface):
       - Data messages: binary bytes  [4B chunk_idx BE][2B sub_idx BE][raw sub-chunk data]
     """
 
-    def __init__(self, signaling_url: str = "ws://localhost:8765", debug: bool = False):
+    def __init__(self, signaling_url: str = "", debug: bool = False):
         super().__init__(TransportMode.WEBRTC)
         self._debug = debug
         self._base_logger = setup_logger("webrtc_transport", debug_mode=debug)
         self._log = ProtocolLogger(self._base_logger, transport="webrtc")
-        self._signaling_url = signaling_url
+        self._signaling_url = signaling_url or "ws://localhost:8765"
 
         # These will be set after aiortc import
         self._pc = None       # RTCPeerConnection
